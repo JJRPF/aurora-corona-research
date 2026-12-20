@@ -1,0 +1,13 @@
+6.8.0-155-generic
+4096
+4
+Mem:            9916         372        9347           1         363        9544
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 bti ecv
+      4 CPU implementer	: 0x61
+      1 CPU part	: 0x034
+      3 CPU part	: 0x035
+CONFIG_ARM64_4K_PAGES=y
+CONFIG_ARM64_VA_BITS=48
+CONFIG_ARM64_PTR_AUTH=y
+CONFIG_ARM64_PTR_AUTH_KERNEL=y
+dmesg: read kernel buffer failed: Operation not permitted
