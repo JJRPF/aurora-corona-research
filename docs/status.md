@@ -1,10 +1,10 @@
-# Where the work stands (YYYY-MM-DD)
+# Where the work stands (2026-12-19)
 
-Summary of the whole effort: what was measured, built, what works, what does not, what is next.
+Started. Nothing measured yet.
 
 ## The short version
 
-* TBD
+* Host: KVM present, CPU has PAC; QEMU 11.1.4, virglrenderer 1.3.0, libkrun 1.19.8 and muvm 0.7.0 installed 2026-12-19.
 
 ## Next
-* TBD
+* aurora-corona#2: host check, then a 4 KiB guest under QEMU/KVM with PAC visible.

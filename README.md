@@ -1,7 +1,14 @@
-# Project name
+# aurora-corona research
 
-One-paragraph scope: what hardware (e.g. 14" MacBook Pro M2 Pro, T6020, `apple,j414s`),
-what software (Aurora Silicon Linux, kernel version), and what question this repo answers.
+Research for [aurora-corona](https://github.com/JJRPF/aurora-corona): can macOS run as a guest on Aurora Silicon
+Linux, with Linux keeping the hardware? Hardware: 14" MacBook Pro M2 Pro (T6020, `apple,j414s`), 30 GB.
+Software: Aurora Silicon Linux, kernel 7.3 (16 KiB pages), Mesa Borealis, system firmware 27.2, OS (stub)
+firmware 13.5. The first question is aurora-corona#2: does [xnulinux](https://github.com/AFK-surf/xnulinux) boot
+macOS 27 unchanged in a 4 KiB Linux VM under this Mac's KVM?
+
+**Never here:** Apple code, decompiled or disassembled listings, kernelcaches, kexts, firmware, disk images, or
+serial numbers, ECIDs and UDIDs. Reverse-engineering byproducts stay in private storage marked tainted; notes may
+refer to them, never quote them.
 
 Start with [docs/status.md](docs/status.md): where everything stands, in one page.
 The full write-up is [docs/research.md](docs/research.md) and
@@ -9,7 +16,7 @@ The full write-up is [docs/research.md](docs/research.md) and
 
 ## Findings
 
-* **Finding, with the number.** One or two sentences, then where the data lives (`data/<name>/`).
+* None yet.
 
 ## Layout
 
