@@ -32,3 +32,16 @@ Running log of what was run on the machine and what it showed. Times are local.
   The script's last line already ran vm-xnu-rebuild.sh once, with no kernelcache, so no kernel collection is linked yet.
   Summary: `data/xnulinux-build/step1-summary.txt`. Wall time not recorded (log has no timestamps).
 - Next: kernelcache for the link (awaiting approval), then step 2 again.
+
+## 2026-12-19 22:05
+- Approved and run: kernelcache member from Apple's 27.3 IPSW by range requests (23.3 MB; unpacked 82,149,376 bytes,
+  sha256 matches scripts/apple-kc/macos.json); kept on the guest disk only.
+- Step 2 (`vm-xnu-rebuild.sh`, `XNU_ASSERTIONS=0`): 3 min 29 s, exit 0; `kc.bin` 89,325,568 bytes and `kernel.macho` linked.
+- Step 4's service in the 12 GiB guest (`harness/xnulinux-build/step2-4.sh`): `LINUX_MEM=3G CARVE_BASE=0x100000000`
+  (the script's defaults are for 16 GB). After the guest reboot: cmdline `mem=3G nokaslr`, `xnulinux-fki` active, dmesg
+  `fki: 8156 MiB at 0x100000000 for the foreign kernel's DRAM (outside the host's memory)`.
+  `xnu.ko` (792 KB) and `fki.ko` (1.8 MB) build against the guest kernel 6.8.0-155; xnu.ko needs
+  `KBUILD_EXTRA_SYMBOLS=fki-ko/Module.symvers` (xnulinux-boot.sh passes it).
+- Guest kernel reports `CPU features: detected: Address authentication (IMP DEF algorithm)` (Apple's PAC), BTI, and
+  `ARMv8.4 Translation Table Level`. Not recorded yet: TGran4/ID registers, boot time.
+- Not run: `xnulinux-boot.sh` (needs ROOT_UUID/BOOT_UUID and a disk from mk-macvm-disk.sh). Nothing in the VM has run XNU.
