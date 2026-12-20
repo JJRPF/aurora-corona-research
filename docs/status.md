@@ -7,4 +7,4 @@ Started. Nothing measured yet.
 * Host: KVM present, CPU has PAC; QEMU 11.1.4 (no virtio-gpu device package yet), virglrenderer 1.3.0, libkrun 1.19.8 and muvm 0.7.0 installed 2026-12-19.
 
 ## Next
-* aurora-corona#2: host check done (data/vmhost-check); guest 4 KiB + PAC confirmed (data/guest-4k); next, a 4 KiB guest under QEMU/KVM with PAC visible.
+* aurora-corona#2: host check done (data/vmhost-check); guest 4 KiB + PAC confirmed (data/guest-4k); xnulinux step 1 builds (data/xnulinux-build); next, a 4 KiB guest under QEMU/KVM with PAC visible.

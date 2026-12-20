@@ -21,3 +21,14 @@ Running log of what was run on the machine and what it showed. Times are local.
   Task 3 passes except for the 14 GiB size: 10 GiB was used because about 12.9 GiB was free on the host.
   The guest's dmesg was not readable as the `dev` user, so the kernel's own PAC and granule messages are not recorded.
 - Not yet measured: TGran4 and PAC algorithm ID registers; cold boot time.
+
+## 2026-12-19 21:15
+- Approved (grove approve) and run: restart of the guest at 12 GiB / 4 vCPUs, then xnulinux step 1
+  (`harness/xnulinux-build/step1.sh`): xnulinux at e5dd545f0ff7, macOS-DroidVM at 68afa90f8a39 (cloned by the script).
+  Fetched by the script and kept only on the guest disk: macOS SDK 26.1, Kernel Debug Kit 26.5.2 (25F84), Command Line
+  Tools package, openstep_parser; LLVM 21 from apt.llvm.org.
+- Result: finished without an error (only `git am` whitespace warnings); `out/k27/kernel-k27.macho` (24.6 MB) and the
+  native kexts (XnuDisplay, XnuDrm, XnuEAN, XnuEthernet, XnuInput, XnuShm, XnuSysCfg, ...) built; guest disk use 9.4 GB.
+  The script's last line already ran vm-xnu-rebuild.sh once, with no kernelcache, so no kernel collection is linked yet.
+  Summary: `data/xnulinux-build/step1-summary.txt`. Wall time not recorded (log has no timestamps).
+- Next: kernelcache for the link (awaiting approval), then step 2 again.

@@ -1,0 +1,34 @@
+68afa90f8a39b41d1dfbfc30572a0a3b71986007
+495
+35:+ python3 -
+36:+ python3 scripts/setup-env.py toolchain --jobs 12
+37:download https://github.com/joseluisq/macosx-sdks/releases/download/26.1/MacOSX26.1.sdk.tar.xz
+372:+ python3 compat/xnu-linux/scripts/setup-appleclang.py fetch --directory toolchains/linux/appleclang
+374:+ python3 compat/xnu-linux/scripts/setup-appleclang.py extract --directory toolchains/linux/appleclang
+383:+ python3 -c 'import importlib.util as u; s = u.spec_from_file_location('\''setup_env'\'', '\''scripts/setup-env.py'\''); m = u.module_from_spec(s); s.loade
+409:+ python3 scripts/setup-env.py x12377 --jobs 12
+431:+ bash /home/dev/w/dvm/k27/x12377/build-kernel.sh
+433:+ bash /home/dev/w/dvm/k27/x12377/build-firehose.sh
+449:download https://raw.githubusercontent.com/none24smu/UniXNU/42adb3b4a15b494cad71908c6a91b6347afebf37/scripts/kdk-headers.py
+450:download https://github.com/dortania/KdkSupportPkg/releases/download/25F84/Kernel_Debug_Kit_26.5.2_build_25F84.dmg
+455:+ bash /home/dev/w/xnulinux/scripts/vm-xnu-rebuild.sh
+out/k27:
+build-bootstrap.log
+build-raw.log
+dst
+kernel-k27.macho
+obj
+sym
+xnu
+
+out/x12377:
+build
+fakeroot
+gunyah-linux.mk
+inc-hid
+kdk
+kdk-cache
+kdk-headers.py
+native-kexts
+refer-AvailabilityVersions
+refer-libdispatch
