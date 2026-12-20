@@ -58,3 +58,9 @@ Running log of what was run on the machine and what it showed. Times are local.
 - Guest has no /dev/dri (QEMU started without a GPU device); `virtio_gpu` exists as a module in the guest kernel.
 - The `qemu-hw-display-virtio-gpu(-gl)` packages installed earlier give only the virtio-bus device
   (`virtio-gpu-device`); the PCI variants (`-pci`, `-pci-gl`) are a separate package: awaiting approval.
+
+## 2026-12-19 23:10
+- Approved and installed: qemu-hw-display-virtio-gpu-pci(-gl), qemu-ui-opengl, qemu-ui-egl-headless (host); in the guest
+  mesa-vulkan-drivers and vulkan-tools. Run with `harness/guest-venus/run.sh`; details in `data/guest-venus/result.txt`.
+- Result: the guest gets a Venus virtio-gpu and a render node, but Venus fails on the host side (SUBMIT_3D returns
+  ERR_UNSPEC, guest sees VK_ERROR_OUT_OF_HOST_MEMORY): GPU=auto is not working yet; GPU=off (llvmpipe) is. Cause unknown.

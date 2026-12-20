@@ -1,0 +1,13 @@
+Guest (4 KiB, Ubuntu 24.04, Mesa 25.2.8 virtio ICD) on QEMU 11.1.4 virtio-gpu-gl-pci venus=on blob=on hostmem=4G,
+egl-headless on the host render node. Host Vulkan: Apple M2 Pro (G14S B1), Borealis, Mesa 26.3.0-devel.
+- guest dmesg: virtio-gpu-pci detected; features +virgl +edid +resource_blob +host_visible +context_init;
+  3 cap sets (ids 1, 2, 4); /dev/dri/card0 and renderD128 created (renderD128 is group render: `dev` is not in it).
+- Venus ICD (virtio_icd.json), as root: "connected to renderer", wire format version 1, VK_MESA_venus_protocol spec 3,
+  then "failed to enumerate renderer instance version" -> vkCreateInstance VK_ERROR_OUT_OF_HOST_MEMORY.
+- Host QEMU: virtio_gpu_virgl_process_cmd: ctrl 0x208 (SUBMIT_3D), error 0x1200 (ERR_UNSPEC); guest dmesg
+  "response 0x1200 (command 0x208)". virgl_render_server started (proxy mode), no further message.
+- Same with VK_DRIVER_FILES pointing the host at Borealis (asahi_icd.aarch64.json) explicitly.
+- Without Venus: only llvmpipe (Mesa 25.2.8, LLVM 20.1.2) is visible to the guest.
+Not known: why the host renderer fails on its first Vulkan call. NEXT: strace virgl_render_server (does it load the
+Vulkan loader and Borealis, is a seccomp filter or the render node access refusing), and try vkcube/vulkaninfo on the
+host under the same user to rule out host-side limits.
