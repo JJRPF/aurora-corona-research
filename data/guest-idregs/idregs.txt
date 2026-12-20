@@ -1,0 +1,8 @@
+ID_AA64ISAR1_EL1 0010101110211402: APA 0 API 4 GPA 0 GPI 1 (API 4 = IMP DEF address auth with FPAC; GPI 1 = IMP DEF generic auth)
+ID_AA64MMFR0_EL1 10000111ff000000 (EL0 view, masked: TGran fields NOT readable this way)
+ID_AA64MMFR1_EL1 0000000000000000 (EL0 view, masked)
+ID_AA64ISAR2_EL1 0000000000000000
+[    0.000000] efi: SMBIOS 3.0=0x47d60000 MEMATTR=0x455b0018 ACPI 2.0=0x47ff3018 MOKvar=0x455a0000 INITRD=0x455b3a18 RNG=0x47ff3a18 MEMRESERVE=0x455b3098 
+[    0.000000] Movable zone start for each node
+[    0.000000] On node 0, zone Normal: 20480 pages in unavailable ranges
+ls: cannot access '/dev/dri': No such file or directory

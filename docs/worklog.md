@@ -45,3 +45,16 @@ Running log of what was run on the machine and what it showed. Times are local.
 - Guest kernel reports `CPU features: detected: Address authentication (IMP DEF algorithm)` (Apple's PAC), BTI, and
   `ARMv8.4 Translation Table Level`. Not recorded yet: TGran4/ID registers, boot time.
 - Not run: `xnulinux-boot.sh` (needs ROOT_UUID/BOOT_UUID and a disk from mk-macvm-disk.sh). Nothing in the VM has run XNU.
+
+## 2026-12-19 22:40
+- Cold boot of the 12 GiB / 4 vCPU guest, from QEMU launch to the first answered ssh: 8.0 s (one run; guest's
+  `systemd-analyze`: 1.7 s kernel + 4.2 s userspace). `data/guest-idregs/boottime.txt`.
+- ID registers from inside the guest (`harness/guest-idregs/idregs.c`, `data/guest-idregs/idregs.txt`):
+  ID_AA64ISAR1_EL1 = 0x0010101110211402: APA 0, API 4, GPA 0, GPI 1, i.e. IMP DEF address and generic authentication
+  (Apple's algorithm), with FPAC. This matches the guest kernel's "Address authentication (IMP DEF algorithm)".
+- TGran4 could NOT be read this way: Linux hides most of ID_AA64MMFR0_EL1 from EL0 (reads 0x10000111ff000000, the TGran
+  nibbles are masked values, not the CPU's). The evidence that stage 1 supports 4 KiB is that the guest kernel runs with
+  4 KiB pages. Reading the real register needs a kernel module in the guest (not done).
+- Guest has no /dev/dri (QEMU started without a GPU device); `virtio_gpu` exists as a module in the guest kernel.
+- The `qemu-hw-display-virtio-gpu(-gl)` packages installed earlier give only the virtio-bus device
+  (`virtio-gpu-device`); the PCI variants (`-pci`, `-pci-gl`) are a separate package: awaiting approval.
